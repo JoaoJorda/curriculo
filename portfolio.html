@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>João Victor Jordão — Desenvolvedor de IA & Automação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1b3d;        /* azul-tinta profundo */
+    --ink-soft:#33406b;
+    --paper:#fbfbf9;      /* branco quente */
+    --paper-2:#f1f2ee;
+    --lime:#c6f24e;       /* acento verde-lima */
+    --lime-deep:#8fb800;
+    --line:#e2e3dd;
+    --muted:#6b7288;
+    --white:#ffffff;
+    --radius:14px;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,251,249,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:'Space Grotesk';font-weight:700;font-size:1.05rem}
+  .brand span{color:var(--lime-deep)}
+  .nav-links{display:flex;gap:28px;font-size:.9rem;font-weight:500}
+  .nav-links a{color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{
+    background:var(--ink);color:var(--white);
+    padding:9px 18px;border-radius:8px;font-size:.88rem;font-weight:600;
+    transition:transform .15s, background .2s;
+  }
+  .nav-cta:hover{background:var(--ink-soft);transform:translateY(-1px)}
+  @media(max-width:720px){.nav-links{display:none}}
+
+  /* HERO */
+  header{padding:88px 0 64px;position:relative;overflow:hidden}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--paper-2);border:1px solid var(--line);
+    padding:6px 14px;border-radius:99px;font-size:.82rem;font-weight:600;
+    color:var(--ink-soft);margin-bottom:26px;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--lime-deep);box-shadow:0 0 0 4px rgba(143,184,0,.18)}
+  header h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:700;line-height:1.05}
+  header h1 .hl{
+    background:linear-gradient(120deg,var(--lime) 0%,var(--lime) 100%);
+    background-repeat:no-repeat;background-position:0 88%;background-size:100% .32em;
+  }
+  .lede{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--ink-soft);margin-top:24px;max-width:640px}
+  .hero-cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .btn{
+    padding:13px 26px;border-radius:10px;font-weight:600;font-size:.95rem;
+    transition:transform .15s,box-shadow .2s;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{background:var(--ink);color:var(--white)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(15,27,61,.4)}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .hero-stats{display:flex;gap:40px;margin-top:56px;flex-wrap:wrap}
+  .stat .num{font-family:'Space Grotesk';font-size:2rem;font-weight:700;line-height:1}
+  .stat .lbl{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+  /* SECTION */
+  section{padding:80px 0}
+  .eyebrow{
+    font-family:'Space Grotesk';font-size:.8rem;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--lime-deep);margin-bottom:12px;
+  }
+  .sec-title{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700;margin-bottom:16px}
+  .sec-intro{color:var(--ink-soft);max-width:620px;font-size:1.05rem;margin-bottom:44px}
+
+  /* ABOUT */
+  #sobre{background:var(--white);border-block:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+  .about-grid p{color:var(--ink-soft);margin-bottom:16px;font-size:1.05rem}
+  .about-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .about-card h3{font-size:1rem;margin-bottom:16px}
+  .fact{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+  .fact:last-child{border-bottom:0}
+  .fact b{color:var(--muted);font-weight:500;white-space:nowrap}
+  .fact span{text-align:right}
+  @media(max-width:720px){.about-grid{grid-template-columns:1fr;gap:28px}}
+
+  /* SKILLS */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .skill-cat{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .2s,box-shadow .2s}
+  .skill-cat:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(15,27,61,.35)}
+  .skill-cat h3{font-size:.95rem;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .skill-cat h3 .ic{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:var(--paper-2);border:1px solid var(--line);padding:5px 12px;border-radius:7px;font-size:.83rem;font-weight:500;color:var(--ink-soft)}
+
+  /* PROJECTS */
+  #projetos{background:var(--white);border-block:1px solid var(--line)}
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .proj{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;
+  }
+  .proj:hover{transform:translateY(-5px);box-shadow:0 18px 40px -20px rgba(15,27,61,.4)}
+  .proj .num{font-family:'Space Grotesk';font-size:.8rem;font-weight:700;color:var(--lime-deep);letter-spacing:.1em}
+  .proj h3{font-size:1.22rem;margin:12px 0 8px}
+  .proj .domain{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
+  .proj p{font-size:.95rem;color:var(--ink-soft);margin-bottom:18px}
+  .proj .stack{display:flex;flex-wrap:wrap;gap:7px}
+  .proj .stack span{font-size:.78rem;background:var(--white);border:1px solid var(--line);padding:4px 10px;border-radius:6px;color:var(--ink-soft)}
+
+  /* EXPERIENCE */
+  .exp{border-left:2px solid var(--line);padding-left:28px;position:relative}
+  .exp-item{padding-bottom:38px;position:relative}
+  .exp-item:last-child{padding-bottom:0}
+  .exp-item::before{content:'';position:absolute;left:-35px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--lime);border:3px solid var(--white);box-shadow:0 0 0 1px var(--line)}
+  .exp-item .role{font-family:'Space Grotesk';font-size:1.2rem;font-weight:700}
+  .exp-item .org{color:var(--lime-deep);font-weight:600;font-size:.95rem;margin:2px 0 4px}
+  .exp-item .period{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+  .exp-item ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .exp-item li{padding-left:20px;position:relative;color:var(--ink-soft);font-size:.97rem}
+  .exp-item li::before{content:'▸';position:absolute;left:0;color:var(--lime-deep)}
+
+  /* CONTACT */
+  #contato{background:var(--ink);color:var(--white);text-align:center}
+  #contato .eyebrow{color:var(--lime)}
+  #contato h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:16px}
+  #contato p{color:#c3c9df;max-width:520px;margin:0 auto 34px;font-size:1.08rem}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .contact-links a{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:13px 24px;border-radius:10px;font-weight:600;font-size:.95rem;transition:background .2s,transform .15s}
+  .contact-links a:hover{background:var(--lime);color:var(--ink);transform:translateY(-2px)}
+  .contact-links svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+
+  footer{padding:32px 0;text-align:center;font-size:.85rem;color:var(--muted);background:var(--ink);border-top:1px solid rgba(255,255,255,.08)}
+  .footer-credit{color:var(--muted);opacity:.7;text-decoration:underline;text-decoration-color:rgba(107,114,136,.4);transition:opacity .2s}
+  .footer-credit:hover{opacity:1}
+
+  /* placeholder marker */
+  .ph{background:#fff7cc;color:#7a5c00;padding:1px 7px;border-radius:5px;font-weight:600;font-size:.9em;border:1px dashed #d4b100}
+
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand">João<span>.</span>Jordão</div>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#skills">Skills</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#experiencia">Experiência</a>
+    </div>
+    <a href="#contato" class="nav-cta">Contato</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="status"><span class="dot"></span>Disponível para novas oportunidades — Dev de IA / Automação</div>
+    <h1>Eu construo <span class="hl">sistemas de IA</span> que rodam em produção.</h1>
+    <p class="lede">Desenvolvedor focado em inteligência artificial e automação, <strong style="color:var(--ink)">em busca de novas oportunidades</strong>. Transformo problemas reais de negócio em agentes conversacionais, integrações de API e workflows automatizados de ponta a ponta.</p>
+    <div class="hero-cta">
+      <a href="#projetos" class="btn btn-primary">Ver projetos →</a>
+      <a href="#contato" class="btn btn-ghost">Entrar em contato</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">+70</div><div class="lbl">projetos construídos</div></div>
+      <div class="stat"><div class="num">Prod.</div><div class="lbl">sistemas em produção</div></div>
+      <div class="stat"><div class="num">n8n</div><div class="lbl">+ Supabase + APIs de IA</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="sobre">
+  <div class="wrap">
+    <div class="eyebrow">Sobre</div>
+    <div class="about-grid">
+      <div>
+        <h2 class="sec-title">Da lógica à entrega, ponta a ponta.</h2>
+        <p>Sou desenvolvedor com base em JavaScript e PHP, especializado em construir soluções de IA e automação que resolvem problemas comerciais concretos. Não paro no protótipo: modelo o banco, orquestro os fluxos, integro as APIs e faço o deploy da infraestrutura.</p>
+        <p>Trabalho todo dia com agentes de IA conversacionais, orquestração de workflows no n8n, banco de dados PostgreSQL no Supabase e deploy self-hosted com Docker. Já entreguei sistemas em produção para clientes em nichos de estética, imobiliário e jurídico.</p>
+        <p>Perfil hands-on, comunicativo e bom de time — gosto de entregar solução funcionando, não slide. Estou <strong style="color:var(--ink)">aberto a novas oportunidades</strong> onde eu possa somar num time e crescer junto.</p>
+      </div>
+      <div class="about-card">
+        <h3>Resumo rápido</h3>
+        <div class="fact"><b>Localização</b><span>Contagem, MG</span></div>
+        <div class="fact"><b>Modelo</b><span>Presencial · Híbrido · Remoto</span></div>
+        <div class="fact"><b>Formação</b><span>HoopTec (cursando)</span></div>
+        <div class="fact"><b>Inglês</b><span>Básico</span></div>
+        <div class="fact"><b>Foco</b><span>IA, Automação, Backend</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Competências</div>
+    <h2 class="sec-title">Stack técnica</h2>
+    <p class="sec-intro">As ferramentas que uso para tirar uma ideia do zero e colocar no ar.</p>
+    <div class="skill-grid">
+      <div class="skill-cat">
+        <h3><span class="ic">★</span>Comportamentais</h3>
+        <div class="tags"><span class="tag">Comunicativo</span><span class="tag">Trabalho em equipe</span><span class="tag">Proativo</span><span class="tag">Resolvedor de problemas</span><span class="tag">Autodidata</span><span class="tag">Foco em resultado</span></div>
+      </div>
+      <div class="skill-cat">
+        <h3><span class="ic">AI</span>Inteligência Artificial</h3>
+        <div class="tags"><span class="tag">API Claude</span><span class="tag">API Gemini</span><span class="tag">Agentes conversacionais</span><span class="tag">Engenharia de prompt</span></div>
+      </div>
+      <div class="skill-cat">
+        <h3><span class="ic">⚙</span>Automação</h3>
+        <div class="tags"><span class="tag">n8n</span><span class="tag">Workflows</span><span class="tag">APIs REST</span><span class="tag">Webhooks</span></div>
+      </div>
+      <div class="skill-cat">
+        <h3><span class="ic">{}</span>Backend & Dados</h3>
+        <div class="tags"><span class="tag">JavaScript (Node)</span><span class="tag">PHP</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span></div>
+      </div>
+      <div class="skill-cat">
+        <h3><span class="ic">◇</span>Infraestrutura</h3>
+        <div class="tags"><span class="tag">Docker Swarm</span><span class="tag">Portainer</span><span class="tag">Traefik</span><span class="tag">VPS Linux</span><span class="tag">Git</span></div>
+      </div>
+      <div class="skill-cat">
+        <h3><span class="ic">◧</span>Frontend & No-code</h3>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Lovable</span></div>
+      </div>
+      <div class="skill-cat">
+        <h3><span class="ic">✆</span>Integrações WhatsApp</h3>
+        <div class="tags"><span class="tag">Evolution API</span><span class="tag">UaZapi</span></div>
+      </div>
+      <div class="skill-cat">
+        <h3><span class="ic">↗</span>Marketing & Dados</h3>
+        <div class="tags"><span class="tag">Tráfego pago</span><span class="tag">Análise de métricas</span><span class="tag">Performance</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="eyebrow">Portfólio</div>
+    <h2 class="sec-title">Projetos em destaque</h2>
+    <p class="sec-intro">Uma seleção que mostra IA e automação aplicadas a domínios diferentes — de vendas e saúde a fintech.</p>
+    <div class="proj-grid">
+      <div class="proj">
+        <div class="num">01</div>
+        <div class="domain">Vendas · IA</div>
+        <h3>Prospecção com Agente de IA</h3>
+        <p>Sistema de automação de vendas com um agente de IA que qualifica e aborda leads. Pipeline completo de captação, enriquecimento e contato automatizado.</p>
+        <div class="stack"><span>n8n</span><span>API de IA</span><span>Evolution API</span></div>
+      </div>
+      <div class="proj">
+        <div class="num">02</div>
+        <div class="domain">Saúde · IA</div>
+        <h3>MedVision</h3>
+        <p>Ferramenta de apoio à interpretação de exames de raio-X com IA. Aplicação de inteligência artificial a um domínio de alto impacto e complexidade.</p>
+        <div class="stack"><span>IA / Visão</span><span>Supabase</span><span>Web app</span></div>
+      </div>
+      <div class="proj">
+        <div class="num">03</div>
+        <div class="domain">Imobiliário · IA</div>
+        <h3>SDR Imobiliária</h3>
+        <p>Agente de IA com persona definida que atua como SDR para o mercado imobiliário: atende, qualifica e agenda de forma conversacional no WhatsApp.</p>
+        <div class="stack"><span>n8n</span><span>Supabase</span><span>WhatsApp</span></div>
+      </div>
+      <div class="proj">
+        <div class="num">04</div>
+        <div class="domain">Fintech · SaaS</div>
+        <h3>Cobra Cliente Oficial</h3>
+        <p>SaaS de cobranças automáticas via WhatsApp: dashboard, gestão de clientes e serviços e automação de cobrança. Resolve inadimplência — dor real de qualquer empresa.</p>
+        <div class="stack"><span>Supabase</span><span>Dashboard</span><span>WhatsApp</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="eyebrow">Trajetória</div>
+    <h2 class="sec-title">Experiência</h2>
+    <div class="exp">
+      <div class="exp-item">
+        <div class="role">Fundador & Desenvolvedor</div>
+        <div class="org">JordãoIA — Consultoria de IA & Automação</div>
+        <div class="period">2024 — atual</div>
+        <ul>
+          <li>Entrega de sistemas de IA em produção para clientes em estética, imobiliário e jurídico.</li>
+          <li>Desenvolvimento de agentes de IA no WhatsApp integrados a CRM, agendamento e follow-up automatizado.</li>
+          <li>Arquitetura de workflows no n8n conectando APIs de Claude/Gemini, Google Calendar e WhatsApp.</li>
+          <li>Modelagem de dados no Supabase (PostgreSQL) e deploy em VPS com Docker Swarm, Portainer e Traefik.</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="role">Criador de Conteúdo Técnico</div>
+        <div class="org">Plas Academy — Educação em IA & Automação</div>
+        <div class="period">2024 — atual</div>
+        <ul>
+          <li>Produção de conteúdo educacional sobre automação com IA, no-code e desenvolvimento assistido por IA.</li>
+          <li>Ensino de ferramentas e arquiteturas usadas na entrega de sistemas reais.</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="role">Gestor de Tráfego Pago</div>
+        <div class="org">Big ID Brasil</div>
+        <div class="period">Experiência anterior</div>
+        <ul>
+          <li>Gestão de campanhas de tráfego pago, com foco em performance e geração de resultado.</li>
+          <li>Análise de métricas e otimização de investimento em mídia.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="eyebrow">Contato</div>
+    <h2>Vamos conversar?</h2>
+    <p>Aberto a oportunidades como Desenvolvedor de IA / Automação. Se o seu time precisa de alguém que entrega de ponta a ponta, me chama.</p>
+    <div class="contact-links">
+      <a href="mailto:joaojordao2014@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 4.5h21a1.5 1.5 0 011.5 1.5v12a1.5 1.5 0 01-1.5 1.5h-21A1.5 1.5 0 010 18V6a1.5 1.5 0 011.5-1.5zm.94 2L12 13.19 21.56 6.5H2.44zM22 8.16l-9.57 6.7a.75.75 0 01-.86 0L2 8.16V18h20V8.16z"/></svg> E-mail</a>
+      <a href="https://wa.me/5531991186806" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
+      <a href="https://www.linkedin.com/in/joão-victor-jordão-754965151/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+      <a href="https://github.com/JoaoJorda" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 João Victor Jordão · Desenvolvido por <a href="https://www.jordaoia.com.br/" target="_blank" rel="noopener" class="footer-credit">Jordão IA</a>
+</footer>
+
+</body>
+</html>
